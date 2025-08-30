@@ -12,15 +12,29 @@ module.exports = withNativeFederation({
         includeSecondaries: true,
         build: 'separate',
       },
+      // '@angular/platform-browser/animations': {
+      //   singleton: true,
+      //   strictVersion: true,
+      //   requiredVersion: 'auto',
+      // },
+      // '@angular/animations': {
+      //   singleton: true,
+      //   strictVersion: true,
+      //   requiredVersion: 'auto',
+      // },
     }),
   },
 
+  externals: [
+    "chart.js/auto"
+  ],
+
   skip: [
-    // 'rxjs/ajax',
-    // 'rxjs/fetch',
-    // 'rxjs/testing',
-    // 'rxjs/webSocket',
-    // // Add further packages you don't need at runtime
+    'rxjs/ajax',
+    'rxjs/fetch',
+    'rxjs/testing',
+    'rxjs/webSocket',
+    // Add further packages you don't need at runtime
   ],
 
   // Please read our FAQ about sharing libs:
@@ -30,7 +44,7 @@ module.exports = withNativeFederation({
     // New feature for more performance and avoiding
     // issues with node libs. Comment this out to
     // get the traditional behavior:
-    ignoreUnusedDeps: true
+    ignoreUnusedDeps: false
   }
   
 });
